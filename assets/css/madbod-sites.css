@@ -1,0 +1,103 @@
+/* «Сайти» — друга половина роботи: студія Velira всередині madbod studio.
+   Мова та сама: Inter Tight, чорна порожнеча, тонкі лінії, один синій акцент. Вікно браузера — єдиний предмет із заокругленням:
+   це річ (екран), а не картка інтерфейсу. Рядки сайтів — продовження індексу «Робіт»: та сама сітка, ті самі розміри,
+   та сама інверсія рядка при наведенні; права колонка — дата виходу замість тривалості. */
+.st{--pw:clamp(200px,17vw,280px);position:relative;z-index:1;padding:clamp(28px,5vh,56px) var(--pad) clamp(72px,12vh,140px);
+  display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-areas:"head head" "media info" "list list";
+  column-gap:clamp(24px,4vw,64px)}
+.kd{padding-bottom:clamp(28px,5vh,56px)}
+.st__head{grid-area:head;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:clamp(28px,6vh,64px)}
+.st__title{margin:0;font-weight:800;letter-spacing:-.04em;line-height:.9;font-size:clamp(56px,9vw,152px)}
+.st__side{justify-self:end;max-width:46ch}
+.st__brand{margin:0 0 10px;display:flex;align-items:center;gap:10px;font-weight:700;font-size:clamp(17px,1.4vw,20px);letter-spacing:-.01em}
+.st__v{width:auto;height:1.15em;fill:var(--ink);flex:none}
+.st__note{margin:0;color:var(--mute)}
+
+.st__media{grid-area:media}
+.st__info{grid-area:info;align-self:end}
+.st__win{display:block;text-decoration:none;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0b0b0b;
+  box-shadow:0 40px 120px -40px rgba(91,124,255,.22);transition:border-color .25s var(--ease)}
+.st__win:hover{border-color:rgba(237,237,234,.36)}
+.st__bar{display:flex;align-items:center;gap:7px;height:38px;padding:0 14px;border-bottom:1px solid var(--line)}
+.st__bar i{width:9px;height:9px;border-radius:50%;background:var(--dim)}
+.st__url{margin-left:12px;font-size:13px;color:var(--mute)}
+.st__view{position:relative;display:block;aspect-ratio:16/10;overflow:hidden}
+.st__shot{width:100%;height:auto;will-change:transform}
+.st__peek{position:absolute;inset:0;pointer-events:none}
+.st__peek img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;clip-path:inset(50%)}
+.st__cap{margin:10px 0 0;font-size:13px;color:var(--mute)}
+
+/* рядки — сітка .ix__link: назва · опис · (колонка прев'ю) · дата */
+.st__list{grid-area:list;list-style:none;margin:clamp(40px,7vh,72px) 0 0;padding:0;border-top:1px solid var(--line)}
+.st__row{position:relative;border-bottom:1px solid var(--line);transition:background-color .22s var(--ease)}
+.st__row a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) var(--pw) 6em;gap:16px;align-items:baseline;
+  padding:18px 0;min-height:64px;text-decoration:none}
+.st__row b{font-size:clamp(22px,2.4vw,36px);font-weight:700;letter-spacing:-.02em;line-height:1.1;transition:color .22s var(--ease)}
+.st__row span{color:var(--mute);font-size:15px;transition:color .22s var(--ease)}
+.st__row .st__when{grid-column:4;color:var(--ink);text-align:right}
+@media (hover:hover) and (pointer:fine){
+  .st__row:hover,.st__row:focus-within{background:var(--ink)}
+  .st__row:hover b,.st__row:hover .st__when,.st__row:focus-within b,.st__row:focus-within .st__when{color:var(--void)}
+  .st__row:hover span:not(.st__when),.st__row:focus-within span:not(.st__when){color:#3a3a38}
+}
+
+.st__price{display:grid;grid-template-columns:auto auto;grid-auto-flow:column;grid-template-rows:auto auto;justify-content:start;
+  column-gap:clamp(32px,4vw,64px);row-gap:8px;margin:0}
+.st__price div{display:contents}
+.st__price dt{font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.st__price dd{margin:0;align-self:last baseline;font-weight:800;letter-spacing:-.03em;line-height:1;font-size:clamp(24px,2.4vw,40px)}
+.st__price div:first-child dd{font-size:clamp(36px,3.6vw,60px)}
+.st__pay{margin:14px 0 0;color:var(--mute);font-size:15px;max-width:44ch}
+.st__go{display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px;margin:clamp(20px,3vh,32px) 0 0}
+.st__go .link:not(.link--lg){min-height:44px;display:inline-flex;align-items:center;color:var(--mute);font-size:15px}
+.st__go .link--lg{text-decoration-thickness:2px;text-decoration-color:var(--blue)}
+.ct__alt--site{margin-top:10px}
+
+/* склейка «Кадри» → «Сайти»: під стрічкою кадрів лежить наступний план — справжня сторінка Velira. Лінія ріже кадри,
+   і ліворуч від неї вже видно сайт, а не порожнечу: монтажний різ «кадр → сайт». Шар ставить madbod-sites.js, різ веде madbod.js. */
+.kd{position:relative}
+.kd__strip{position:relative;z-index:1}
+.kd__under{position:absolute;left:0;right:0;z-index:0;pointer-events:none;clip-path:inset(0 100% 0 0);
+  background:#000 url(../media/velira/velira-desk.webp) 50% 0/100% auto no-repeat}
+.kd__under::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.55))}
+@media (max-width:767px){ .kd__under{background-image:url(../media/velira/velira-phone.webp)} }
+.rm .kd__under,.no-js .kd__under{display:none}
+
+/* друга склейка: з «Сайтів» у контакт. Та сама синя лінія, горизонтальна, по межі розділів; ліворуч від її голови
+   план «Сайти» вже вирізано (вікно, ціни, рядки), а заголовок контакту відкрито — як у першій склейці. */
+.ct{position:relative}
+.ct__cut{position:absolute;left:0;top:-1px;width:100%;height:2px;background:var(--blue);transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
+
+@media (max-width:1079px){
+  .st{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "media" "list" "info"}
+  .st__info{align-self:start;margin-top:clamp(28px,5vh,48px)}
+  .st__row a{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) 6em}
+  .st__row .st__when{grid-column:3}
+}
+@media (max-width:767px){
+  .kd{padding-bottom:28px}
+  .st{padding-top:24px;padding-bottom:56px}
+  .st__head{grid-template-columns:minmax(0,1fr);margin-bottom:24px}
+  .st__side{justify-self:start}
+  .st__win{width:min(78vw,340px);margin:0 auto;border-radius:22px}
+  .st__view{aspect-ratio:390/720}
+  .st__cap{text-align:center}
+  .st__list{margin-top:32px}
+  /* та сама розкладка, що в рядках «Робіт» на телефоні */
+  .st__row a{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n d" "w w";gap:6px 12px;padding:16px 0 12px}
+  .st__row b{grid-area:n} .st__row span{grid-area:w} .st__row .st__when{grid-area:d;grid-column:auto}
+  .nav__links a.nav__sites{display:flex}
+}
+@media (hover:none),(pointer:coarse){ .st__peek{display:none} }
+
+/* шапка: текст розділів не має проступати крізь назву й пункти меню (P2 критика madbod 02.12 і цього обʼєднання).
+   Суцільна смуга; шар backdrop-filter прибрано — у стекінг-контексті шапки він малювався поверх чорного тла й показував текст. */
+.nav{background:linear-gradient(180deg,#000 0%,#000 64%,rgba(0,0,0,0) 100%);padding-bottom:24px}
+/* на герої шапка прозоріша — щоб не різати шоурил; клас ставить madbod-sites.js, поки видно перший екран */
+.nav.is-over-hero{background:linear-gradient(180deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,.3) 55%,rgba(0,0,0,0) 100%)}
+.nav{transition:background .3s var(--ease)}
+
+/* телефон першим (Богдан 10.12): роботи — як стрічка рілзів, відео на всю ширину, а не 62 % екрана */
+@media (max-width:767px){
+  .ix__inline{width:100%;max-width:440px;margin:6px 0 20px}
+}
